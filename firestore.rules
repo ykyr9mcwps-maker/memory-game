@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Shared leaderboard: one document per finished game
+    match /scores/{scoreId} {
+      // Anyone can read the leaderboard
+      allow read: if true;
+
+      // Only a signed-in (anonymous) player can add their own score,
+      // with exactly the expected fields and sane values
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid', 'nickname', 'score', 'moves', 'seconds', 'createdAt'])
+        && request.resource.data.keys().hasAll(['uid', 'nickname', 'score', 'moves', 'seconds', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.nickname is string
+        && request.resource.data.nickname.size() >= 2
+        && request.resource.data.nickname.size() <= 20
+        && request.resource.data.score is int
+        && request.resource.data.score >= 0
+        && request.resource.data.score <= 2000
+        && request.resource.data.moves is int
+        && request.resource.data.moves >= 8
+        && request.resource.data.moves <= 500
+        && request.resource.data.seconds is int
+        && request.resource.data.seconds >= 1
+        && request.resource.data.seconds <= 3600
+        && request.resource.data.createdAt == request.time;
+
+      // Scores can never be edited or deleted
+      allow update, delete: if false;
+    }
+
+    // Everything else is closed
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
