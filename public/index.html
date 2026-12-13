@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>משחק זיכרון</title>
+  <meta name="description" content="משחק זיכרון עם לוח מובילים משותף">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+
+    <!-- Start screen -->
+    <section id="screen-start" class="screen active">
+      <div class="logo">🧠</div>
+      <h1>משחק זיכרון</h1>
+      <p class="subtitle">מצאו את כל הזוגות – מהר ובמעט מהלכים</p>
+
+      <div class="card-box rules">
+        <h2>איך משחקים?</h2>
+        <ol>
+          <li>בכל תור הופכים <strong>שני קלפים</strong>.</li>
+          <li>קלפים זהים נשארים פתוחים, ושונים מתהפכים בחזרה.</li>
+          <li>מוצאים את כל <strong>8 הזוגות</strong>.</li>
+          <li>ככל שתסיימו <strong>מהר יותר</strong> וב<strong>פחות מהלכים</strong>, כך הניקוד גבוה יותר.</li>
+        </ol>
+      </div>
+
+      <form id="nickname-form" class="nickname-form" autocomplete="off">
+        <label for="nickname">הכינוי שלכם בלוח המובילים</label>
+        <input id="nickname" type="text" minlength="2" maxlength="20" required placeholder="לדוגמה: אלוף הזיכרון">
+        <small>לא נשמר שום מידע אישי מלבד הכינוי.</small>
+        <button type="submit" class="btn btn-primary" id="start-btn" disabled>מתחברים…</button>
+      </form>
+
+      <button class="btn btn-link" data-goto="leaderboard">🏆 לוח המובילים</button>
+    </section>
+
+    <!-- Game screen -->
+    <section id="screen-game" class="screen">
+      <header class="hud">
+        <div class="stat"><span class="stat-label">מהלכים</span><span id="moves">0</span></div>
+        <div class="stat"><span class="stat-label">זמן</span><span id="time">0:00</span></div>
+        <div class="stat"><span class="stat-label">זוגות</span><span id="pairs">0/8</span></div>
+      </header>
+      <div id="board" class="board" aria-label="לוח המשחק"></div>
+      <button class="btn btn-secondary" id="restart-btn">↻ התחל מחדש</button>
+    </section>
+
+    <!-- End screen -->
+    <section id="screen-end" class="screen">
+      <div class="logo">🎉</div>
+      <h1>כל הכבוד, <span id="end-name"></span>!</h1>
+      <div class="score-big"><span id="end-score">0</span><small>נקודות</small></div>
+      <div class="end-stats">
+        <div><strong id="end-moves">0</strong> מהלכים</div>
+        <div><strong id="end-time">0:00</strong> דקות</div>
+      </div>
+      <p id="save-status" class="save-status">שומר תוצאה…</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="play-again-btn">שחק שוב</button>
+        <button class="btn btn-secondary" data-goto="leaderboard">🏆 לוח המובילים</button>
+      </div>
+    </section>
+
+    <!-- Leaderboard screen -->
+    <section id="screen-leaderboard" class="screen">
+      <h1>🏆 לוח המובילים</h1>
+      <p class="subtitle">10 התוצאות הגבוהות ביותר</p>
+      <div class="card-box table-box">
+        <table class="leaderboard">
+          <thead><tr><th>#</th><th>כינוי</th><th>ניקוד</th><th>מהלכים</th><th>זמן</th></tr></thead>
+          <tbody id="leaderboard-body"><tr><td colspan="5" class="muted">טוען…</td></tr></tbody>
+        </table>
+      </div>
+      <button class="btn btn-primary" data-goto="start">חזרה</button>
+    </section>
+
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
